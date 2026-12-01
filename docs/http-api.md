@@ -15,7 +15,7 @@ The multipart body contains:
 
 - `metadata`: JSON with content type `application/json`
 - `image`: JPEG file with content type `image/jpeg`
-- `video`: raw H.264 file with content type `video/h264`
+- `video`: MP4 file containing H.264 video with content type `video/mp4`
 
 Example metadata:
 

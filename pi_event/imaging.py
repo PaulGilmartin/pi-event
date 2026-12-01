@@ -84,14 +84,14 @@ class PiCamera:
         event_id: UUID,
         output_directory: Path,
     ) -> tuple[Path, Path]:
-        """Capture a JPEG and short H.264 video into one event directory."""
+        """Capture a JPEG and short MP4 video into one event directory."""
         if not self._started:
             raise RuntimeError("camera must be started before capturing media")
 
         event_directory = output_directory / str(event_id)
         event_directory.mkdir(parents=True, exist_ok=False)
         image_path = event_directory / "image.jpg"
-        video_path = event_directory / "video.h264"
+        video_path = event_directory / "video.mp4"
 
         self._camera.capture_file(str(image_path), name="main")
 
@@ -111,13 +111,15 @@ class PiCamera:
             from picamera2.encoders import (  # type: ignore[import-not-found]
                 H264Encoder,
             )
-            from picamera2.outputs import FileOutput  # type: ignore[import-not-found]
+            from picamera2.outputs import (  # type: ignore[import-not-found]
+                FfmpegOutput,
+            )
         except ImportError as error:
             raise RuntimeError(
                 "Picamera2 video support is required to capture event media"
             ) from error
 
-        return H264Encoder(), FileOutput(str(video_path))
+        return H264Encoder(), FfmpegOutput(str(video_path))
 
     @staticmethod
     def _validate_media(image_path: Path, video_path: Path) -> None:

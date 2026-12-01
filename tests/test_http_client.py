@@ -13,9 +13,9 @@ from pi_event.http_client import (
 
 def make_event(tmp_path: Path) -> CameraEvent:
     image_path = tmp_path / "capture.jpg"
-    video_path = tmp_path / "capture.h264"
+    video_path = tmp_path / "capture.mp4"
     image_path.write_bytes(b"jpeg-data")
-    video_path.write_bytes(b"h264-data")
+    video_path.write_bytes(b"mp4-data")
 
     return CameraEvent(image_path=image_path, video_path=video_path)
 
@@ -49,9 +49,9 @@ def test_send_posts_multipart_event(
     assert b'name="image"; filename="capture.jpg"' in body
     assert b"image/jpeg" in body
     assert b"jpeg-data" in body
-    assert b'name="video"; filename="capture.h264"' in body
-    assert b"video/h264" in body
-    assert b"h264-data" in body
+    assert b'name="video"; filename="capture.mp4"' in body
+    assert b"video/mp4" in body
+    assert b"mp4-data" in body
 
 
 def test_send_raises_when_server_rejects_event(tmp_path: Path) -> None:

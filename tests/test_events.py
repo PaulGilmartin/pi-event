@@ -7,7 +7,7 @@ from pi_event.events import CameraEvent
 def test_camera_event_serializes_metadata() -> None:
     event = CameraEvent(
         image_path=Path("capture.jpg"),
-        video_path=Path("capture.h264"),
+        video_path=Path("capture.mp4"),
     )
 
     metadata = event.metadata()
@@ -21,7 +21,7 @@ def test_camera_event_serializes_metadata() -> None:
 def test_camera_event_normalizes_timestamp_to_utc() -> None:
     event = CameraEvent(
         image_path=Path("capture.jpg"),
-        video_path=Path("capture.h264"),
+        video_path=Path("capture.mp4"),
         captured_at=datetime.fromisoformat("2026-10-10T10:00:00+02:00"),
     )
 

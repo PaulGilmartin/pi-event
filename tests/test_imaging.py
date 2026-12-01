@@ -52,7 +52,7 @@ class FakePicamera2:
 
     def start_encoder(self, encoder: Any, *, output: Any, name: str) -> None:
         assert name == "main"
-        output.path.write_bytes(b"h264-data")
+        output.path.write_bytes(b"mp4-data")
 
     def stop_encoder(self, encoder: Any) -> None:
         pass
@@ -127,7 +127,7 @@ def test_pi_camera_captures_event_media(
     module.H264Encoder = FakeEncoder  # type: ignore[attr-defined]
     monkeypatch.setitem(sys.modules, "picamera2.encoders", module)
     module = ModuleType("picamera2.outputs")
-    module.FileOutput = FakeOutput  # type: ignore[attr-defined]
+    module.FfmpegOutput = FakeOutput  # type: ignore[attr-defined]
     monkeypatch.setitem(sys.modules, "picamera2.outputs", module)
     monkeypatch.setattr("pi_event.imaging.sleep", lambda seconds: None)
 
@@ -138,7 +138,8 @@ def test_pi_camera_captures_event_media(
     image_path, video_path = camera.capture_event_media(event_id, tmp_path)
 
     assert image_path.read_bytes() == b"jpeg-data"
-    assert video_path.read_bytes() == b"h264-data"
+    assert video_path.name == "video.mp4"
+    assert video_path.read_bytes() == b"mp4-data"
     assert image_path.parent == tmp_path / str(event_id)
 
 

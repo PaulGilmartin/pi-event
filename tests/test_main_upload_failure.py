@@ -41,7 +41,7 @@ class FileWritingCamera:
         self.output_directory = output_directory / str(event_id)
         self.output_directory.mkdir(parents=True)
         image_path = self.output_directory / "image.jpg"
-        video_path = self.output_directory / "video.h264"
+        video_path = self.output_directory / "video.mp4"
         image_path.write_bytes(b"image")
         video_path.write_bytes(b"video")
         return image_path, video_path
@@ -88,7 +88,7 @@ def test_upload_failure_retains_event_and_continues(
 
     assert camera.output_directory is not None
     assert (camera.output_directory / "image.jpg").exists()
-    assert (camera.output_directory / "video.h264").exists()
+    assert (camera.output_directory / "video.mp4").exists()
     output = capsys.readouterr().out
     assert "upload failed" in output
     assert "retained at" in output

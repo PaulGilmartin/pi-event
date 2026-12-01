@@ -21,7 +21,7 @@ class EventHttpClient:
     """Send camera events to an HTTP server as multipart requests.
 
     Each request contains the event metadata as JSON, the JPEG image bytes,
-    and the H.264 video bytes. Local file paths are used only to open the
+    and the MP4 video bytes. Local file paths are used only to open the
     captured media; the paths themselves are not sent to the server.
     """
 
@@ -77,6 +77,6 @@ class EventHttpClient:
             "video": (
                 event.video_path.name,
                 video,
-                "video/h264",
+                "video/mp4",
             ),
         }

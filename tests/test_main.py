@@ -35,7 +35,7 @@ class FakeCamera:
         output_directory: Path,
     ) -> tuple[Path, Path]:
         event_directory = output_directory / str(event_id)
-        return event_directory / "image.jpg", event_directory / "video.h264"
+        return event_directory / "image.jpg", event_directory / "video.mp4"
 
 
 class FakeEventHttpClient:
@@ -77,7 +77,7 @@ def test_main_prints_motion_result_until_interrupted(
             event_directory = output_directory / str(event_id)
             event_directory.mkdir(parents=True)
             image_path = event_directory / "image.jpg"
-            video_path = event_directory / "video.h264"
+            video_path = event_directory / "video.mp4"
             image_path.write_bytes(b"image")
             video_path.write_bytes(b"video")
             return image_path, video_path
